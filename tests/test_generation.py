@@ -3,7 +3,8 @@ import json
 import unittest
 from unittest.mock import patch
 from urllib.error import HTTPError, URLError
-from generation import answer, GenerationError
+
+from generation import GenerationError, answer
 
 HITS = [{'source': 'demo.txt', 'page': 1, 'text': 'Demo'}]
 

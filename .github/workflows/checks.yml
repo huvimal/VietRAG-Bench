@@ -3,6 +3,7 @@ on:
   push:
     branches: [main, master]
   pull_request:
+    types: [opened, synchronize, reopened, labeled]
   workflow_dispatch:
     inputs:
       e5:
@@ -15,8 +16,8 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with: {python-version: "3.12", cache: pip, cache-dependency-path: "requirements*.txt"}
       - run: pip install -r requirements-dev.txt
       - run: ruff check vietrag tools tests api.py app.py
@@ -26,7 +27,7 @@ jobs:
   docker:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: docker build -t vietrag .
       - name: Ask the running container
         run: |
@@ -35,14 +36,14 @@ jobs:
           curl -fs -X POST http://127.0.0.1:8502/ask -H 'Content-Type: application/json' \
             -d '{"question":"Một năm được bao nhiêu ngày phép?"}' | tee /dev/stderr | grep -q '"article":113'
   e5:
-    if: github.event_name == 'workflow_dispatch' && inputs.e5
+    if: inputs.e5 || contains(github.event.pull_request.labels.*.name, 'benchmark-e5')
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with: {python-version: "3.12"}
       - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
       - run: pip install -r requirements-e5.txt
-      - run: python -m vietrag.evaluate --e5
-      - uses: actions/upload-artifact@v4
+      - run: python -m vietrag.evaluate --e5 | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
         with: {name: retrieval-e5, path: reports/retrieval-e5.*}
