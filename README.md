@@ -1,57 +1,82 @@
 # VietRAG Bench
 
-Vietnamese document retrieval and optional LLM answering with source/page references.
-Local learning prototype by Huni. Not a verified factual-answering service.
+Ask a question about Vietnam's Labor Code in everyday Vietnamese and get the clause that applies. The repo also measures how well each retrieval method finds that clause.
 
-## Setup (Python 3.11)
-```powershell
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -m streamlit run app.py --server.port 8502
+![Demo](docs/demo.png)
+
+## Results
+
+60 held-out test questions, 690 clauses from 220 articles:
+
+| Retrieval | Right article in top 5 | Answering clause in top 5 | MRR@10 |
+| --- | ---: | ---: | ---: |
+| BM25, plain syllables | 73.3% | 63.3% | 0.551 |
+| BM25, segmented words (underthesea) | 68.3% | 53.3% | 0.489 |
+| Dense LSA | 68.3% | 61.7% | 0.535 |
+| **BM25 bigrams + glossary (used by the app)** | **85.0%** | **76.7%** | **0.675** |
+
+What I learned from the comparison:
+
+- **The vocabulary gap is the main problem.** People say "tăng ca", the law says "làm thêm giờ". A glossary of about 50 phrases helped more than changing the search algorithm.
+- **Word segmentation did not help on its own.** It did worse than plain syllables until the glossary was added.
+- **The app uses the setup that won on the development questions.** Two other setups scored slightly higher on some test metrics. I did not switch, because that would mean tuning on the test set.
+
+With 60 questions the uncertainty is wide: the 95% interval for 85.0% is 75.0% to 93.3%. All numbers, all configurations and every missed question are in [reports/retrieval.md](reports/retrieval.md).
+
+## How it works
+
+```mermaid
+flowchart LR
+    Q[Question] --> G[Add legal terms]
+    G --> S[Search 690 clauses]
+    S --> C{Covered by the law?}
+    C -- no --> N[Say so, show nearest articles]
+    C -- yes --> K{LLM key set?}
+    K -- no --> X[Quote the closest clause]
+    K -- yes --> L[LLM writes a cited answer]
+    L --> V{Citations and numbers check out?}
+    V -- yes --> A[Show the answer]
+    V -- no --> X
 ```
-BM25 requires no downloaded model. Vector/Hybrid download intfloat/multilingual-e5-small
-on first use. This needs network access, storage, and additional memory.
-Optional Groq key is entered in the sidebar, never written by this app to disk.
-GROQ_MODEL can override the default model if unavailable. API use may incur costs/limits.
-Retrieved text is sent to Groq only when generating an answer.
 
-## Workflow
-Upload distinct-name text PDFs or UTF-8 TXT, select BM25/Vector/Hybrid, ask a question,
-inspect retrieved chunks, optionally generate an answer and manually check citations.
-PDF references use physical page numbers, not printed page labels. TXT uses page 1.
-Scanned PDFs need OCR, which is not implemented. Documents remain in session memory.
+- **Parsing** follows the structure of the law (chapter, article, clause). It handles inserted clauses such as "8a" and removes footnote markers, which had been hiding the maternity leave clause.
+- **Citation check** rejects an LLM answer if a sentence has no citation, cites a clause that was not supplied, or contains a number that is not in the cited clause.
+- **Quality floor** in CI fails a pull request if development scores drop below [reports/floor.json](reports/floor.json).
 
-## Evaluation
-```powershell
-python -m unittest discover -s tests -v
-python evaluate.py --method BM25 --split dev --k 3
-python evaluate.py --method Vector --split dev --k 3
-python evaluate.py --method Hybrid --split dev --k 3
+## Run it
+
+```bash
+pip install -r requirements.txt
+streamlit run app.py            # web demo
+uvicorn api:app --port 8502     # API, docs at /docs
 ```
-The provided four examples are smoke tests on ONE synthetic page; scores do not measure
-general quality. evaluate.py currently benchmarks only the bundled demo corpus.
-Extend corpus loading and create 50+ separately labeled questions before claiming results.
-Keep development/test questions separate; tune only on development data.
-Page Recall@k measures unique gold pages retrieved; MRR@k measures the first relevant chunk's rank.
-They do not measure answer correctness, citation support, or abstention quality.
-Review unanswerable questions manually and record false answers and correct abstentions.
 
-## Architecture
-- core.py: chunking, BM25, reciprocal-rank fusion, retrieval metrics.
-- retrieval.py: BM25, multilingual E5 embeddings, Hybrid (RRF over top-20 lists).
-- generation.py: optional Groq API call using retrieved context.
-- app.py: upload, document extraction, retrieval and source display.
-- evaluate.py: reproducible smoke evaluation on bundled synthetic data.
+Or with Docker: `docker build -t vietrag . && docker run -p 8502:8502 vietrag`
 
-## Limitations
-No OCR, database, authentication, automatic citation validation, or production deployment.
-Word-based Vietnamese tokenization is a baseline. Similarity scores are not probabilities
-and cannot establish that a question is answerable. Prompt instructions do not eliminate
-prompt injection or hallucinations. Model-supplied citations require human review.
-Initial model loading affects latency. No model-quality results are claimed.
-Dependencies use bounded ranges; record tested versions before releasing.
+No key is needed. To let an LLM write the answers, set `LLM_API_KEY`. The default endpoint is Groq; change it with `LLM_BASE_URL` and `LLM_MODEL`.
 
-## Portfolio next steps
-Add public or self-created multi-page documents and provenance/license metadata.
-Label gold source pages and reference answers, benchmark retrieval, then review generated
-answers using HuniEval. Publish sample sizes, configurations, failures, and limitations.
+Tests and benchmark:
+
+```bash
+pip install -r requirements-dev.txt
+python -m unittest discover -s tests
+python -m vietrag.evaluate
+```
+
+`python -m vietrag.evaluate --e5` also measures multilingual E5 embeddings (needs `requirements-e5.txt`). I have not published E5 numbers yet.
+
+## Data
+
+- **Law:** consolidated text 18/VBHN-VPQH (12 February 2026), published in [Công báo](https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-18-vbhn-vpqh-468971.htm). Checksums are in [manifest.json](data/labor_code/manifest.json). I got the DOCX through a [public mirror](https://github.com/ThuanTran260/RAG) and parsed it independently.
+- **Questions:** 120, of which 100 are answerable. Each answerable question stores a phrase that must appear in its source clause, and a test enforces this. The dev/test split was fixed before the first experiment.
+
+## Limits
+
+- The questions were drafted with AI assistance and have not been reviewed by a lawyer. The same author wrote the questions and the glossary, so the glossary gain may be optimistic for real users.
+- Each question has one expected article, although other articles can also be relevant.
+- Detecting out-of-scope questions is weak: 8 of 12 test questions outside the law were refused, and 6 of 60 valid ones were refused by mistake. "How do I cook phở at home?" still matches the article on home-based work.
+- The closest clause is the answering clause for only 45% of test questions, which is why the app always shows several.
+- LLM answer quality has not been measured. The citation check is mechanical and does not prove that a clause supports a sentence.
+- The corpus is one law. Decrees, social insurance and tax rules are not included. This is a lookup tool, not legal advice.
+
+The earlier "upload your own PDF" prototype is still available as `upload_app.py` (needs `sentence-transformers` for vector search).

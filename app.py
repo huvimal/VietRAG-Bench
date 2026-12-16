@@ -1,76 +1,53 @@
-import hashlib
+"""Streamlit demo: streamlit run app.py"""
 import os
-import time
-from pathlib import Path
-import streamlit as st
-from core import chunk_pages
-from retrieval import Retriever
-from generation import answer, GenerationError
 
-st.set_page_config(page_title='VietRAG Bench', layout='wide')
-st.title('VietRAG Bench')
-st.caption('Huni • Vietnamese document retrieval and grounded answering')
-st.info('Local prototype. BM25 works without a model download. Vector/Hybrid download a multilingual embedding model on first use. Generated answers send retrieved text to Groq.')
-uploads = st.file_uploader('Upload text PDFs or UTF-8 TXT files', type=['pdf', 'txt'], accept_multiple_files=True)
-method = st.selectbox('Retrieval method', ['BM25', 'Vector', 'Hybrid'])
-k = st.slider('Number of retrieved chunks', 1, 10, 3)
-chunk_size = st.selectbox('Chunk size (words)', [80, 180, 300], index=1)
-key = st.sidebar.text_input('Groq API key (optional)', type='password', value=os.environ.get('GROQ_API_KEY', ''))
-model = st.sidebar.text_input('Groq model', value=os.environ.get('GROQ_MODEL', 'llama-3.3-70b-versatile'))
-st.sidebar.caption('No key: show source excerpts only. Key supplied: generate an answer. Do not upload confidential work data.')
-raw_files = [(u.name, u.getvalue()) for u in uploads] if uploads else [('demo.txt', (Path(__file__).parent / 'data/demo.txt').read_bytes())]
-fingerprint = hashlib.sha256(repr([(name, hashlib.sha256(data).hexdigest()) for name, data in raw_files] + [('size', str(chunk_size))]).encode()).hexdigest()
-if st.session_state.get('fingerprint') != fingerprint:
-    pages, warnings = [], []
-    try:
-        for name, data in raw_files:
-            if len(data) > 10 * 1024 * 1024:
-                raise ValueError('Each file must be at most 10 MB.')
-            if name.lower().endswith('.pdf'):
-                import io
-                from pypdf import PdfReader
-                reader = PdfReader(io.BytesIO(data))
-                if len(reader.pages) > 100:
-                    raise ValueError('Each PDF must have at most 100 pages.')
-                for number, page in enumerate(reader.pages, 1):
-                    text = page.extract_text() or ''
-                    if not text.strip():
-                        warnings.append(f'{name}, page {number}: no extractable text; OCR is not implemented.')
-                    pages.append({'source': name, 'page': number, 'text': text})
-            else:
-                pages.append({'source': name, 'page': 1, 'text': data.decode('utf-8-sig')})
-        names = [name for name, _ in raw_files]
-        if len(names) != len(set(names)):
-            raise ValueError('Use distinct file names so citations remain unambiguous.')
-        chunks = chunk_pages(pages, size=chunk_size, overlap=20)
-        if not chunks:
-            raise ValueError('No text found. Try a text-based PDF or TXT.')
-        st.session_state.update(fingerprint=fingerprint, retriever=Retriever(chunks), warnings=warnings)
-    except Exception as error:
-        st.error(f'Cannot read documents: {error}')
-        st.stop()
-for warning in st.session_state.warnings:
-    st.warning(warning)
-st.write(f'Indexed {len(st.session_state.retriever.chunks)} chunks. TXT uses logical page 1; PDF uses physical 1-based pages.')
-question = st.text_input('Question', placeholder='Được đổi trả trong bao nhiêu ngày?')
-if st.button('Retrieve and answer', disabled=not question.strip()):
-    try:
-        started = time.perf_counter()
-        with st.spinner('Retrieving sources...'):
-            hits = st.session_state.retriever.search(question, method, k)
-        st.caption(f'Retrieval: {time.perf_counter() - started:.2f}s (includes initial model load when applicable)')
-        st.subheader('Answer' if key else 'Retrieved excerpts — no generated answer')
-        if key:
-            try:
-                with st.spinner('Generating...'):
-                    st.write(answer(question, hits, key, model))
-                st.caption('Citations are model-generated and require verification. Retrieval score does not prove answerability.')
-            except GenerationError as error:
-                st.error(str(error))
-        elif not hits:
-            st.write('Không tìm thấy đoạn phù hợp bằng phương pháp đã chọn.')
-        for number, hit in enumerate(hits, 1):
-            with st.expander(f"[S{number}] {hit['source']} • page {hit['page']} • score {hit['score']:.4f}", expanded=True):
-                st.text(hit['text'])
-    except Exception:
-        st.error('Request failed. Check connectivity, available model, API key, quota, and installed dependencies. No credentials are displayed.')
+import streamlit as st
+
+from vietrag.assistant import Assistant
+from vietrag.corpus import load_articles
+
+EXAMPLES = ["Một năm được bao nhiêu ngày phép?", "Đi trễ bị công ty phạt tiền trừ vào lương có đúng luật không?",
+            "Sinh con đầu lòng được nghỉ bao lâu?", "Thời tiết Đà Lạt tháng 12 thế nào?"]
+
+st.set_page_config(page_title="Hỏi đáp Bộ luật Lao động", page_icon="⚖️", layout="wide")
+
+
+@st.cache_resource(show_spinner="Đang lập chỉ mục 220 điều luật...")
+def assistant():
+    return Assistant()
+
+
+@st.cache_data
+def full_articles():
+    return {a.number: (a.title, a.text) for a in load_articles()}
+
+
+st.title("Hỏi đáp Bộ luật Lao động")
+st.caption("Văn bản hợp nhất 18/VBHN-VPQH năm 2026. Công cụ tra cứu, không thay thế tư vấn pháp lý.")
+with st.sidebar:
+    key = st.text_input("LLM API key (không bắt buộc)", type="password", value=os.environ.get("LLM_API_KEY", ""))
+    st.caption("Không có key: hiển thị nguyên văn điều khoản. Có key: mô hình viết câu trả lời và mọi trích dẫn được kiểm tra.")
+    k = st.slider("Số điều khoản tham khảo", 1, 10, 5)
+
+picked = st.pills("Câu hỏi mẫu", EXAMPLES, label_visibility="collapsed")
+question = st.text_input("Câu hỏi của bạn", value=picked or "", placeholder="Ví dụ: Thử việc tối đa mấy tháng?", max_chars=500)
+if question.strip():
+    result = assistant().ask(question, k, key=key)
+    if result["covered"]:
+        best = result["sources"][0]
+        if result["mode"] == "generated":
+            st.success(result["answer"], icon="✅")
+        else:
+            st.info(f"**Điều khoản gần nhất: Điều {best['article']}. {best['title']}**\n\n{result['answer']}", icon="📘")
+            st.caption("Đây là nguyên văn luật, chưa phải câu trả lời. Hãy xem thêm các nguồn bên dưới.")
+    else:
+        st.warning(f"{result['answer']} Các điều gần nhất được liệt kê bên dưới để bạn tự kiểm tra.", icon="🔍")
+    for warning in result["warnings"]:
+        st.caption(f"⚠️ {warning}")
+    st.subheader("Nguồn")
+    for hit in result["sources"]:
+        with st.expander(f"Điều {hit['id']} · {hit['title']}", expanded=hit is result["sources"][0]):
+            st.markdown(hit["text"].replace("\n", "  \n"))
+            title, text = full_articles()[hit["article"]]
+            if st.toggle(f"Xem toàn bộ Điều {hit['article']}", key=f"full-{hit['id']}"):
+                st.text(text)

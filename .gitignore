@@ -2,5 +2,5 @@
 __pycache__/
 .env
 .streamlit/secrets.toml
-reports/
 private_data/
+*.docx

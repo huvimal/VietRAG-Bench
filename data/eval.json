@@ -1,6 +1,0 @@
-[
-  {"id":"dev-1","split":"dev","question":"Được đổi trả trong bao nhiêu ngày?","answerable":true,"gold_pages":[["demo.txt",1]],"reference":"Trong vòng 7 ngày kể từ khi nhận hàng."},
-  {"id":"dev-2","split":"dev","question":"Đơn 600.000 đồng trả bao nhiêu phí giao hàng tiêu chuẩn?","answerable":true,"gold_pages":[["demo.txt",1]],"reference":"Miễn phí giao hàng tiêu chuẩn."},
-  {"id":"test-1","split":"test","question":"Bộ phận hỗ trợ mở cửa lúc mấy giờ?","answerable":true,"gold_pages":[["demo.txt",1]],"reference":"8 giờ, từ thứ Hai đến thứ Sáu."},
-  {"id":"test-2","split":"test","question":"Thời gian bảo hành máy tính là bao nhiêu tháng?","answerable":false,"gold_pages":[],"reference":"Không đủ thông tin."}
-]
