@@ -13,15 +13,18 @@ Ask a question about Vietnam's Labor Code in everyday Vietnamese and get the cla
 | BM25, plain syllables | 73.3% | 63.3% | 0.551 |
 | BM25, segmented words (underthesea) | 68.3% | 53.3% | 0.489 |
 | Dense LSA | 68.3% | 61.7% | 0.535 |
-| **BM25 bigrams + glossary (used by the app)** | **85.0%** | **76.7%** | **0.675** |
+| BM25 bigrams + glossary (default, no download) | 85.0% | 76.7% | 0.675 |
+| Multilingual E5-small alone | 78.3% | 75.0% | 0.635 |
+| **BM25 bigrams + glossary + E5 (`RETRIEVER=e5`)** | **86.7%** | **83.3%** | **0.777** |
 
 What I learned from the comparison:
 
 - **The vocabulary gap is the main problem.** People say "tăng ca", the law says "làm thêm giờ". A glossary of about 50 phrases helped more than changing the search algorithm.
 - **Word segmentation did not help on its own.** It did worse than plain syllables until the glossary was added.
-- **The app uses the setup that won on the development questions.** Two other setups scored slightly higher on some test metrics. I did not switch, because that would mean tuning on the test set.
+- **Embeddings mostly improve the order.** Adding E5 puts the right article first for 70.0% of questions instead of 53.3%, while the top-5 rate barely moves.
+- **Both app modes won on the development questions** within their own comparison. I did not pick them by test score.
 
-With 60 questions the uncertainty is wide: the 95% interval for 85.0% is 75.0% to 93.3%. All numbers, all configurations and every missed question are in [reports/retrieval.md](reports/retrieval.md).
+With 60 questions the uncertainty is wide: the 95% interval is 75.0% to 93.3% for the default and 78.3% to 95.0% for the E5 mode. All configurations and every missed question are in [reports/retrieval.md](reports/retrieval.md) and [reports/retrieval-e5.md](reports/retrieval-e5.md). The E5 run was made on a GitHub Actions runner.
 
 ## How it works
 
@@ -63,7 +66,7 @@ python -m unittest discover -s tests
 python -m vietrag.evaluate
 ```
 
-`python -m vietrag.evaluate --e5` also measures multilingual E5 embeddings (needs `requirements-e5.txt`). I have not published E5 numbers yet.
+For the more accurate mode, `pip install -r requirements-e5.txt` and set `RETRIEVER=e5`. The first start downloads the model (about 470 MB). `python -m vietrag.evaluate --e5` reproduces its numbers, and the label `benchmark-e5` on a pull request runs the same benchmark in CI.
 
 ## Data
 
@@ -74,8 +77,8 @@ python -m vietrag.evaluate
 
 - The questions were drafted with AI assistance and have not been reviewed by a lawyer. The same author wrote the questions and the glossary, so the glossary gain may be optimistic for real users.
 - Each question has one expected article, although other articles can also be relevant.
-- Detecting out-of-scope questions is weak: 8 of 12 test questions outside the law were refused, and 6 of 60 valid ones were refused by mistake. "How do I cook phở at home?" still matches the article on home-based work.
-- The closest clause is the answering clause for only 45% of test questions, which is why the app always shows several.
+- Detecting out-of-scope questions is weak: the default mode refuses 8 of 12 test questions outside the law, and wrongly refuses 6 of 60 valid ones. "How do I cook phở at home?" still matches the article on home-based work.
+- In the default mode the closest clause is the answering clause for only 45% of test questions (62% with E5), which is why the app always shows several.
 - LLM answer quality has not been measured. The citation check is mechanical and does not prove that a clause supports a sentence.
 - The corpus is one law. Decrees, social insurance and tax rules are not included. This is a lookup tool, not legal advice.
 
