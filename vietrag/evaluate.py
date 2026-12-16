@@ -20,6 +20,7 @@ from .corpus import DATA, chunks, clean, load_articles
 from .refusal import (
     FEATURES,
     MODEL,
+    MODEL_E5,
     RefusalModel,
     features,
     fit,
