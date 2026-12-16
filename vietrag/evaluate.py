@@ -190,9 +190,10 @@ def main() -> int:
     name = "retrieval-e5" if args.e5 else "retrieval"
     (REPORTS / f"{name}.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
     (REPORTS / f"{name}.md").write_text(markdown(report), encoding="utf-8", newline="\n")
-    if not args.e5:
-        MODEL.write_text(json.dumps(report["refusal"]["model"], indent=2) + "\n", encoding="utf-8", newline="\n")
+    (MODEL_E5 if args.e5 else MODEL).write_text(json.dumps(report["refusal"]["model"], indent=2) + "\n",
+                                                encoding="utf-8", newline="\n")
     print(markdown(report))
+    print("Refusal model:", json.dumps(report["refusal"]["model"]))
     return 0
 
 

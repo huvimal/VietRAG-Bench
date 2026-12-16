@@ -18,6 +18,7 @@ from .text import GLOSSARY, expand, syllables
 
 FEATURES = ("glossary_matches", "top_score", "score_gap", "syllable_coverage")
 MODEL = DATA / "refusal_model.json"
+MODEL_E5 = DATA / "refusal_model_e5.json"
 
 
 def features(retriever: Retriever, question: str) -> list[float]:
