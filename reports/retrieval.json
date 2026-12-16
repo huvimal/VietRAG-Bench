@@ -1,0 +1,350 @@
+{
+  "corpus_sha256": "9114f36f4ac135dfb1d64bcab0bca627eaa0db3434a24dd51e9763c2f821dd12",
+  "questions_sha256": "7c9f0c8f0c4f91d13dad99c0172b45dcb91dd213baef101173827046e078e82a",
+  "python": "3.13.18",
+  "chosen_on_dev": "BM25 bigram + glossary",
+  "results": {
+    "BM25 syllable": {
+      "dev": {
+        "n": 40,
+        "article@1": 0.5,
+        "article@3": 0.675,
+        "article@5": 0.75,
+        "mrr@10": 0.6168551587301587,
+        "evidence@1": 0.425,
+        "evidence@5": 0.625
+      },
+      "test": {
+        "n": 60,
+        "article@1": 0.4166666666666667,
+        "article@3": 0.6333333333333333,
+        "article@5": 0.7333333333333333,
+        "mrr@10": 0.5506018518518518,
+        "evidence@1": 0.38333333333333336,
+        "evidence@5": 0.6333333333333333
+      },
+      "latency_ms": 0.36
+    },
+    "BM25 word (underthesea)": {
+      "dev": {
+        "n": 40,
+        "article@1": 0.425,
+        "article@3": 0.65,
+        "article@5": 0.75,
+        "mrr@10": 0.5556944444444445,
+        "evidence@1": 0.4,
+        "evidence@5": 0.675
+      },
+      "test": {
+        "n": 60,
+        "article@1": 0.35,
+        "article@3": 0.5833333333333334,
+        "article@5": 0.6833333333333333,
+        "mrr@10": 0.4886111111111111,
+        "evidence@1": 0.2833333333333333,
+        "evidence@5": 0.5333333333333333
+      },
+      "latency_ms": 1.18
+    },
+    "BM25 bigram": {
+      "dev": {
+        "n": 40,
+        "article@1": 0.55,
+        "article@3": 0.775,
+        "article@5": 0.8,
+        "mrr@10": 0.6528769841269841,
+        "evidence@1": 0.525,
+        "evidence@5": 0.675
+      },
+      "test": {
+        "n": 60,
+        "article@1": 0.4166666666666667,
+        "article@3": 0.5666666666666667,
+        "article@5": 0.65,
+        "mrr@10": 0.5285780423280423,
+        "evidence@1": 0.35,
+        "evidence@5": 0.6
+      },
+      "latency_ms": 0.78
+    },
+    "LSA": {
+      "dev": {
+        "n": 40,
+        "article@1": 0.525,
+        "article@3": 0.6,
+        "article@5": 0.675,
+        "mrr@10": 0.5925,
+        "evidence@1": 0.4,
+        "evidence@5": 0.55
+      },
+      "test": {
+        "n": 60,
+        "article@1": 0.43333333333333335,
+        "article@3": 0.5833333333333334,
+        "article@5": 0.6833333333333333,
+        "mrr@10": 0.5346957671957672,
+        "evidence@1": 0.35,
+        "evidence@5": 0.6166666666666667
+      },
+      "latency_ms": 2.92
+    },
+    "Hybrid bigram + LSA": {
+      "dev": {
+        "n": 40,
+        "article@1": 0.5,
+        "article@3": 0.7,
+        "article@5": 0.725,
+        "mrr@10": 0.6187400793650794,
+        "evidence@1": 0.4,
+        "evidence@5": 0.625
+      },
+      "test": {
+        "n": 60,
+        "article@1": 0.43333333333333335,
+        "article@3": 0.65,
+        "article@5": 0.75,
+        "mrr@10": 0.5531944444444445,
+        "evidence@1": 0.35,
+        "evidence@5": 0.6666666666666666
+      },
+      "latency_ms": 3.09
+    },
+    "BM25 bigram + glossary": {
+      "dev": {
+        "n": 40,
+        "article@1": 0.65,
+        "article@3": 0.925,
+        "article@5": 0.95,
+        "mrr@10": 0.7770833333333333,
+        "evidence@1": 0.55,
+        "evidence@5": 0.825
+      },
+      "test": {
+        "n": 60,
+        "article@1": 0.5333333333333333,
+        "article@3": 0.8,
+        "article@5": 0.85,
+        "mrr@10": 0.6754828042328042,
+        "evidence@1": 0.45,
+        "evidence@5": 0.7666666666666667
+      },
+      "latency_ms": 0.94
+    },
+    "BM25 word + glossary": {
+      "dev": {
+        "n": 40,
+        "article@1": 0.625,
+        "article@3": 0.9,
+        "article@5": 0.925,
+        "mrr@10": 0.7424999999999999,
+        "evidence@1": 0.6,
+        "evidence@5": 0.775
+      },
+      "test": {
+        "n": 60,
+        "article@1": 0.6,
+        "article@3": 0.8166666666666667,
+        "article@5": 0.9,
+        "mrr@10": 0.7176388888888888,
+        "evidence@1": 0.48333333333333334,
+        "evidence@5": 0.7666666666666667
+      },
+      "latency_ms": 1.28
+    },
+    "Hybrid bigram + LSA + glossary": {
+      "dev": {
+        "n": 40,
+        "article@1": 0.65,
+        "article@3": 0.875,
+        "article@5": 0.9,
+        "mrr@10": 0.7598214285714285,
+        "evidence@1": 0.45,
+        "evidence@5": 0.775
+      },
+      "test": {
+        "n": 60,
+        "article@1": 0.6,
+        "article@3": 0.8166666666666667,
+        "article@5": 0.85,
+        "mrr@10": 0.7090277777777777,
+        "evidence@1": 0.4666666666666667,
+        "evidence@5": 0.8
+      },
+      "latency_ms": 3.32
+    }
+  },
+  "chosen_test_intervals_95": {
+    "article@1": [
+      0.4,
+      0.65
+    ],
+    "article@5": [
+      0.75,
+      0.9333333333333333
+    ],
+    "evidence@5": [
+      0.65,
+      0.8666666666666667
+    ]
+  },
+  "gain_over_baseline_article@5": {
+    "mean": 0.11666666666666667,
+    "interval_95": [
+      0.0,
+      0.23333333333333334
+    ]
+  },
+  "refusal": {
+    "training": {
+      "questions": 80,
+      "out_of_fold_auc": 0.864375,
+      "threshold": 0.3,
+      "out_of_fold_inside_kept": 0.9,
+      "out_of_fold_outside_refused": 0.675
+    },
+    "model": {
+      "features": [
+        "glossary_matches",
+        "top_score",
+        "score_gap",
+        "syllable_coverage"
+      ],
+      "weights": [
+        2.117604751637121,
+        0.3633561763721031,
+        0.18189855684549053,
+        0.2542515275397114
+      ],
+      "bias": 0.3469308305415241,
+      "mean": [
+        0.5875,
+        1.2263984849948142,
+        0.31632152281207315,
+        0.589253134904741
+      ],
+      "scale": [
+        0.8014635050955229,
+        0.6132874735974921,
+        0.1687058078983717,
+        0.16365754813284042
+      ],
+      "threshold": 0.3
+    },
+    "test": {
+      "inside": 60,
+      "inside_refused": 6,
+      "outside": 12,
+      "outside_refused": 8
+    }
+  },
+  "test_misses": [
+    {
+      "id": "q003",
+      "question": "Công ty cứ ký hợp đồng 1 năm nhiều lần liên tiếp có được không?",
+      "expected_article": 20,
+      "returned_articles": [
+        149,
+        113,
+        151,
+        43,
+        16
+      ]
+    },
+    {
+      "id": "q009",
+      "question": "Đang thử việc mà muốn nghỉ ngang thì có phải đền tiền không?",
+      "expected_article": 27,
+      "returned_articles": [
+        40,
+        41,
+        138,
+        39,
+        38
+      ]
+    },
+    {
+      "id": "q011",
+      "question": "Nơi tuyển dụng bắt đặt cọc tiền trước khi vào làm thì có hợp pháp không?",
+      "expected_article": 17,
+      "returned_articles": [
+        152,
+        13,
+        145,
+        140,
+        11
+      ]
+    },
+    {
+      "id": "q012",
+      "question": "Tôi đi làm cùng lúc cho hai công ty có được không?",
+      "expected_article": 19,
+      "returned_articles": [
+        168,
+        56,
+        58,
+        154,
+        139
+      ]
+    },
+    {
+      "id": "q023",
+      "question": "Hợp đồng 2 năm, muốn nghỉ giữa chừng thì cần báo công ty trước mấy ngày?",
+      "expected_article": 35,
+      "returned_articles": [
+        41,
+        27,
+        109,
+        37,
+        113
+      ]
+    },
+    {
+      "id": "q024",
+      "question": "Công ty trả lương trễ liên tục, tôi nghỉ luôn không báo trước được không?",
+      "expected_article": 35,
+      "returned_articles": [
+        139,
+        40,
+        41,
+        111,
+        97
+      ]
+    },
+    {
+      "id": "q036",
+      "question": "Công ty không chịu chốt sổ bảo hiểm khi tôi nghỉ việc, luật quy định thế nào?",
+      "expected_article": 48,
+      "returned_articles": [
+        37,
+        45,
+        36,
+        41,
+        188
+      ]
+    },
+    {
+      "id": "q086",
+      "question": "Công ty bắt tôi tạm ngưng làm việc để điều tra thì tối đa bao lâu?",
+      "expected_article": 128,
+      "returned_articles": [
+        101,
+        113,
+        155,
+        30,
+        61
+      ]
+    },
+    {
+      "id": "q096",
+      "question": "Work permit của người nước ngoài có hiệu lực mấy năm?",
+      "expected_article": 155,
+      "returned_articles": [
+        156,
+        34,
+        153,
+        154,
+        157
+      ]
+    }
+  ]
+}

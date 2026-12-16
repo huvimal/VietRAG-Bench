@@ -1,0 +1,120 @@
+{"id": "q001", "question": "Ký hợp đồng có thời hạn thì tối đa được bao lâu?", "answerable": true, "article": 20, "clause": "1", "evidence": "không quá 36 tháng", "split": "test"}
+{"id": "q002", "question": "Hợp đồng của tôi hết hạn hơn một tháng rồi mà vẫn đi làm, công ty không ký lại thì sao?", "answerable": true, "article": 20, "clause": "2", "evidence": "trở thành hợp đồng lao động không xác định thời hạn", "split": "test"}
+{"id": "q003", "question": "Công ty cứ ký hợp đồng 1 năm nhiều lần liên tiếp có được không?", "answerable": true, "article": 20, "clause": "2", "evidence": "chỉ được ký thêm 01 lần", "split": "test"}
+{"id": "q004", "question": "Làm việc thời vụ vài tuần có phải thử việc không?", "answerable": true, "article": 24, "clause": "3", "evidence": "thời hạn dưới 01 tháng", "split": "test"}
+{"id": "q005", "question": "Tôi tốt nghiệp đại học, vào làm kế toán thì thử việc tối đa mấy tháng?", "answerable": true, "article": 25, "clause": "2", "evidence": "Không quá 60 ngày", "split": "dev"}
+{"id": "q006", "question": "Làm lao động phổ thông thì phải thử việc bao nhiêu ngày?", "answerable": true, "article": 25, "clause": "4", "evidence": "Không quá 06 ngày làm việc", "split": "test"}
+{"id": "q007", "question": "Vị trí giám đốc công ty thì được thử việc tối đa bao lâu?", "answerable": true, "article": 25, "clause": "1", "evidence": "Không quá 180 ngày", "split": "dev"}
+{"id": "q008", "question": "Lương lúc thử việc được trả bao nhiêu phần trăm?", "answerable": true, "article": 26, "clause": null, "evidence": "ít nhất phải bằng 85%", "split": "dev"}
+{"id": "q009", "question": "Đang thử việc mà muốn nghỉ ngang thì có phải đền tiền không?", "answerable": true, "article": 27, "clause": "2", "evidence": "không cần báo trước và không phải bồi thường", "split": "test"}
+{"id": "q010", "question": "Công ty đòi giữ bằng đại học gốc của tôi khi ký hợp đồng có đúng luật không?", "answerable": true, "article": 17, "clause": "1", "evidence": "Giữ bản chính giấy tờ tùy thân", "split": "dev"}
+{"id": "q011", "question": "Nơi tuyển dụng bắt đặt cọc tiền trước khi vào làm thì có hợp pháp không?", "answerable": true, "article": 17, "clause": "2", "evidence": "biện pháp bảo đảm bằng tiền", "split": "test"}
+{"id": "q012", "question": "Tôi đi làm cùng lúc cho hai công ty có được không?", "answerable": true, "article": 19, "clause": "1", "evidence": "giao kết nhiều hợp đồng lao động", "split": "test"}
+{"id": "q013", "question": "Có thể dùng phụ lục để gia hạn hợp đồng không?", "answerable": true, "article": 22, "clause": "2", "evidence": "không được sửa đổi thời hạn", "split": "test"}
+{"id": "q014", "question": "Khi nào thì thỏa thuận làm việc bằng lời nói được chấp nhận?", "answerable": true, "article": 14, "clause": "2", "evidence": "dưới 01 tháng", "split": "dev"}
+{"id": "q015", "question": "Hợp đồng ký điện tử có giá trị như bản giấy không?", "answerable": true, "article": 14, "clause": "1", "evidence": "thông điệp dữ liệu", "split": "dev"}
+{"id": "q016", "question": "Công ty ghi là hợp đồng cộng tác viên nhưng trả lương và quản lý tôi như nhân viên thì tính là gì?", "answerable": true, "article": 13, "clause": "1", "evidence": "tên gọi khác", "split": "test"}
+{"id": "q017", "question": "Sếp điều tôi sang làm bộ phận khác thì tối đa được bao nhiêu ngày trong năm?", "answerable": true, "article": 29, "clause": "1", "evidence": "không được quá 60 ngày làm việc cộng dồn", "split": "dev"}
+{"id": "q018", "question": "Bị điều sang việc khác lương thấp hơn thì có được giữ lương cũ không?", "answerable": true, "article": 29, "clause": "3", "evidence": "30 ngày làm việc", "split": "dev"}
+{"id": "q019", "question": "Tôi nhận giấy gọi đi lính thì hợp đồng với công ty xử lý ra sao?", "answerable": true, "article": 30, "clause": "1", "evidence": "nghĩa vụ quân sự", "split": "dev"}
+{"id": "q020", "question": "Đi bộ đội về thì bao lâu phải có mặt lại ở công ty cũ?", "answerable": true, "article": 31, "clause": null, "evidence": "15 ngày", "split": "test"}
+{"id": "q021", "question": "Nhân viên part-time có được hưởng quyền lợi như người làm toàn thời gian không?", "answerable": true, "article": 32, "clause": "3", "evidence": "bình đẳng trong thực hiện quyền", "split": "dev"}
+{"id": "q022", "question": "Tôi ký hợp đồng vô thời hạn, muốn xin nghỉ thì phải báo trước bao lâu?", "answerable": true, "article": 35, "clause": "1", "evidence": "Ít nhất 45 ngày", "split": "test"}
+{"id": "q023", "question": "Hợp đồng 2 năm, muốn nghỉ giữa chừng thì cần báo công ty trước mấy ngày?", "answerable": true, "article": 35, "clause": "1", "evidence": "Ít nhất 30 ngày", "split": "test"}
+{"id": "q024", "question": "Công ty trả lương trễ liên tục, tôi nghỉ luôn không báo trước được không?", "answerable": true, "article": 35, "clause": "2", "evidence": "Không được trả đủ lương", "split": "test"}
+{"id": "q025", "question": "Tôi bị đồng nghiệp sàm sỡ ở chỗ làm, có thể nghỉ ngay lập tức không?", "answerable": true, "article": 35, "clause": "2", "evidence": "Bị quấy rối tình dục", "split": "dev"}
+{"id": "q026", "question": "Nhân viên ốm nằm viện dài ngày thì khi nào công ty mới được cho nghỉ việc?", "answerable": true, "article": 36, "clause": "1", "evidence": "12 tháng liên tục", "split": "test"}
+{"id": "q027", "question": "Nhân viên tự dưng không đi làm cả tuần thì công ty có được đơn phương cắt hợp đồng không?", "answerable": true, "article": 36, "clause": "1", "evidence": "05 ngày làm việc liên tục", "split": "dev"}
+{"id": "q028", "question": "Công ty có được cho tôi thôi việc khi tôi đang có bầu không?", "answerable": true, "article": 37, "clause": "3", "evidence": "nuôi con dưới 12 tháng tuổi", "split": "test"}
+{"id": "q029", "question": "Tôi đã nộp đơn xin nghỉ nhưng giờ đổi ý muốn ở lại thì làm thế nào?", "answerable": true, "article": 38, "clause": null, "evidence": "phải được bên kia đồng ý", "split": "test"}
+{"id": "q030", "question": "Nghỉ việc không báo trước thì tôi phải đền cho công ty bao nhiêu?", "answerable": true, "article": 40, "clause": "2", "evidence": "nửa tháng tiền lương", "split": "dev"}
+{"id": "q031", "question": "Bị cho nghỉ việc trái luật thì tôi được bồi thường những gì?", "answerable": true, "article": 41, "clause": "1", "evidence": "ít nhất bằng 02 tháng tiền lương", "split": "test"}
+{"id": "q032", "question": "Làm lâu năm rồi xin thôi việc thì mỗi năm được trợ cấp bao nhiêu?", "answerable": true, "article": 46, "clause": "1", "evidence": "một nửa tháng tiền lương", "split": "test"}
+{"id": "q033", "question": "Tiền trợ cấp khi thôi việc tính theo mức lương nào?", "answerable": true, "article": 46, "clause": "3", "evidence": "06 tháng liền kề", "split": "dev"}
+{"id": "q034", "question": "Công ty cắt giảm nhân sự do tái cơ cấu thì tôi được nhận bao nhiêu tiền?", "answerable": true, "article": 47, "clause": "1", "evidence": "ít nhất bằng 02 tháng tiền lương", "split": "test"}
+{"id": "q035", "question": "Nghỉ việc rồi thì bao lâu công ty phải thanh toán hết tiền cho tôi?", "answerable": true, "article": 48, "clause": "1", "evidence": "14 ngày làm việc", "split": "test"}
+{"id": "q036", "question": "Công ty không chịu chốt sổ bảo hiểm khi tôi nghỉ việc, luật quy định thế nào?", "answerable": true, "article": 48, "clause": "3", "evidence": "xác nhận thời gian đóng bảo hiểm xã hội", "split": "test"}
+{"id": "q037", "question": "Doanh nghiệp phá sản thì lương của nhân viên có được trả trước không?", "answerable": true, "article": 48, "clause": "2", "evidence": "ưu tiên thanh toán", "split": "test"}
+{"id": "q038", "question": "Công ty tuyển vào học nghề rồi bắt đóng tiền học có đúng không?", "answerable": true, "article": 61, "clause": "3", "evidence": "không được thu học phí", "split": "test"}
+{"id": "q039", "question": "Thời gian tập nghề tại công ty tối đa là bao lâu?", "answerable": true, "article": 61, "clause": "2", "evidence": "không quá 03 tháng", "split": "dev"}
+{"id": "q040", "question": "Công ty bỏ tiền cho tôi đi học nước ngoài thì hai bên phải ký giấy tờ gì?", "answerable": true, "article": 62, "clause": "1", "evidence": "kinh phí của người sử dụng lao động", "split": "dev"}
+{"id": "q041", "question": "Lương tối thiểu được chia theo tiêu chí nào?", "answerable": true, "article": 91, "clause": "2", "evidence": "xác lập theo vùng", "split": "dev"}
+{"id": "q042", "question": "Công ty bắt nhân viên mua hàng của công ty trừ vào lương có được không?", "answerable": true, "article": 94, "clause": "2", "evidence": "không được ép buộc người lao động chi tiêu lương", "split": "test"}
+{"id": "q043", "question": "Tôi nhờ vợ đi nhận lương hộ có được không?", "answerable": true, "article": 94, "clause": "1", "evidence": "ủy quyền hợp pháp", "split": "test"}
+{"id": "q044", "question": "Công ty có bắt buộc phải đưa phiếu lương chi tiết mỗi tháng không?", "answerable": true, "article": 95, "clause": "3", "evidence": "bảng kê trả lương", "split": "test"}
+{"id": "q045", "question": "Chuyên gia nước ngoài có được nhận lương bằng đô la không?", "answerable": true, "article": 95, "clause": "2", "evidence": "có thể bằng ngoại tệ", "split": "dev"}
+{"id": "q046", "question": "Trả lương qua ngân hàng thì ai chịu phí chuyển tiền?", "answerable": true, "article": 96, "clause": "2", "evidence": "phí liên quan đến việc mở tài khoản", "split": "test"}
+{"id": "q047", "question": "Công ty gặp khó khăn bất khả kháng thì được nợ lương tối đa bao lâu?", "answerable": true, "article": 97, "clause": "4", "evidence": "không được chậm quá 30 ngày", "split": "test"}
+{"id": "q048", "question": "Đi làm thêm vào chủ nhật được trả gấp mấy lần lương?", "answerable": true, "article": 98, "clause": "1", "evidence": "ít nhất bằng 200%", "split": "test"}
+{"id": "q049", "question": "Đi làm ngày Tết thì được tính lương thế nào?", "answerable": true, "article": 98, "clause": "1", "evidence": "ít nhất bằng 300%", "split": "test"}
+{"id": "q050", "question": "Làm ca đêm được cộng thêm bao nhiêu phần trăm lương?", "answerable": true, "article": 98, "clause": "2", "evidence": "ít nhất bằng 30%", "split": "test"}
+{"id": "q051", "question": "Nhà máy dừng hoạt động do lỗi của công ty thì công nhân có được trả lương không?", "answerable": true, "article": 99, "clause": "1", "evidence": "lỗi của người sử dụng lao động", "split": "test"}
+{"id": "q052", "question": "Cúp điện cả khu công nghiệp phải nghỉ làm thì lương tính ra sao?", "answerable": true, "article": 99, "clause": "3", "evidence": "sự cố về điện, nước", "split": "test"}
+{"id": "q053", "question": "Ứng lương trước có bị tính lãi không?", "answerable": true, "article": 101, "clause": "1", "evidence": "không bị tính lãi", "split": "dev"}
+{"id": "q054", "question": "Mỗi tháng công ty được trừ lương tối đa bao nhiêu phần trăm?", "answerable": true, "article": 102, "clause": "3", "evidence": "không được quá 30%", "split": "dev"}
+{"id": "q055", "question": "Thưởng Tết do ai quyết định và có phải công khai không?", "answerable": true, "article": 104, "clause": "2", "evidence": "công bố công khai", "split": "test"}
+{"id": "q056", "question": "Một tuần làm việc tối đa bao nhiêu tiếng?", "answerable": true, "article": 105, "clause": "1", "evidence": "không quá 48 giờ trong 01 tuần", "split": "dev"}
+{"id": "q057", "question": "Từ mấy giờ thì được tính là làm đêm?", "answerable": true, "article": 106, "clause": null, "evidence": "22 giờ đến 06 giờ", "split": "dev"}
+{"id": "q058", "question": "Một tháng được tăng ca tối đa bao nhiêu tiếng?", "answerable": true, "article": 107, "clause": "2", "evidence": "không quá 40 giờ trong 01 tháng", "split": "test"}
+{"id": "q059", "question": "Công ty ép tăng ca, tôi từ chối được không?", "answerable": true, "article": 107, "clause": "2", "evidence": "Phải được sự đồng ý", "split": "test"}
+{"id": "q060", "question": "Ngành may mặc được tăng ca tối đa mấy trăm giờ một năm?", "answerable": true, "article": 107, "clause": "3", "evidence": "không quá 300 giờ", "split": "dev"}
+{"id": "q061", "question": "Trường hợp nào nhân viên buộc phải làm thêm giờ mà không được từ chối?", "answerable": true, "article": 108, "clause": null, "evidence": "không được từ chối", "split": "dev"}
+{"id": "q062", "question": "Làm 8 tiếng một ngày thì được nghỉ trưa bao lâu?", "answerable": true, "article": 109, "clause": "1", "evidence": "ít nhất 30 phút liên tục", "split": "test"}
+{"id": "q063", "question": "Vừa tan ca tối, sáng sớm hôm sau đã phải vào ca khác có đúng luật không?", "answerable": true, "article": 110, "clause": null, "evidence": "ít nhất 12 giờ", "split": "dev"}
+{"id": "q064", "question": "Mỗi tuần bắt buộc phải được nghỉ mấy ngày?", "answerable": true, "article": 111, "clause": "1", "evidence": "ít nhất 24 giờ liên tục", "split": "dev"}
+{"id": "q065", "question": "Ngày lễ rơi vào chủ nhật thì có được nghỉ bù không?", "answerable": true, "article": 111, "clause": "3", "evidence": "nghỉ bù", "split": "dev"}
+{"id": "q066", "question": "Tết Nguyên đán được nghỉ mấy ngày?", "answerable": true, "article": 112, "clause": "1", "evidence": "Tết Âm lịch: 05 ngày", "split": "test"}
+{"id": "q067", "question": "Dịp 2/9 được nghỉ bao nhiêu ngày?", "answerable": true, "article": 112, "clause": "1", "evidence": "Quốc khánh: 02 ngày", "split": "test"}
+{"id": "q068", "question": "Nhân viên người nước ngoài ở Việt Nam có được nghỉ thêm ngày lễ của nước họ không?", "answerable": true, "article": 112, "clause": "2", "evidence": "Tết cổ truyền dân tộc", "split": "dev"}
+{"id": "q069", "question": "Một năm được bao nhiêu ngày phép?", "answerable": true, "article": 113, "clause": "1", "evidence": "12 ngày làm việc", "split": "test"}
+{"id": "q070", "question": "Mới làm được 5 tháng thì có ngày phép không?", "answerable": true, "article": 113, "clause": "2", "evidence": "tỷ lệ tương ứng", "split": "test"}
+{"id": "q071", "question": "Nghỉ việc mà còn dư phép năm thì có được trả tiền không?", "answerable": true, "article": 113, "clause": "3", "evidence": "thanh toán tiền lương cho những ngày chưa nghỉ", "split": "dev"}
+{"id": "q072", "question": "Có thể dồn phép mấy năm để nghỉ một lần không?", "answerable": true, "article": 113, "clause": "4", "evidence": "nghỉ gộp tối đa 03 năm", "split": "test"}
+{"id": "q073", "question": "Làm lâu năm thì được cộng thêm ngày phép như thế nào?", "answerable": true, "article": 114, "clause": null, "evidence": "Cứ đủ 05 năm", "split": "test"}
+{"id": "q074", "question": "Tôi cưới vợ thì được nghỉ mấy ngày có lương?", "answerable": true, "article": 115, "clause": "1", "evidence": "Kết hôn: nghỉ 03 ngày", "split": "dev"}
+{"id": "q075", "question": "Bố tôi mất, tôi được nghỉ bao nhiêu ngày mà vẫn có lương?", "answerable": true, "article": 115, "clause": "1", "evidence": "chết: nghỉ 03 ngày", "split": "test"}
+{"id": "q076", "question": "Ông ngoại mất thì được nghỉ mấy hôm?", "answerable": true, "article": 115, "clause": "2", "evidence": "nghỉ không hưởng lương 01 ngày", "split": "test"}
+{"id": "q077", "question": "Công ty nhỏ bao nhiêu người thì phải có nội quy bằng văn bản?", "answerable": true, "article": 118, "clause": "1", "evidence": "từ 10 người lao động trở lên", "split": "dev"}
+{"id": "q078", "question": "Ban hành nội quy xong thì trong bao lâu phải đi đăng ký?", "answerable": true, "article": 119, "clause": "2", "evidence": "10 ngày", "split": "dev"}
+{"id": "q079", "question": "Nhân viên đang nằm viện thì công ty có được kỷ luật không?", "answerable": true, "article": 122, "clause": "4", "evidence": "nuôi con dưới 12 tháng tuổi", "split": "dev"}
+{"id": "q080", "question": "Lỗi vi phạm từ lâu rồi thì sau bao lâu công ty hết quyền kỷ luật?", "answerable": true, "article": 123, "clause": "1", "evidence": "06 tháng kể từ ngày xảy ra hành vi vi phạm", "split": "test"}
+{"id": "q081", "question": "Công ty có thể áp dụng những mức kỷ luật nào với nhân viên?", "answerable": true, "article": 124, "clause": null, "evidence": "Sa thải", "split": "dev"}
+{"id": "q082", "question": "Ăn cắp đồ của công ty có bị đuổi việc không?", "answerable": true, "article": 125, "clause": "1", "evidence": "đánh bạc", "split": "test"}
+{"id": "q083", "question": "Tự ý nghỉ không phép mấy ngày thì bị đuổi việc?", "answerable": true, "article": 125, "clause": "4", "evidence": "05 ngày cộng dồn", "split": "dev"}
+{"id": "q084", "question": "Bị khiển trách thì bao lâu được xóa?", "answerable": true, "article": 126, "clause": "1", "evidence": "sau 03 tháng", "split": "test"}
+{"id": "q085", "question": "Đi trễ bị công ty phạt tiền trừ vào lương có đúng luật không?", "answerable": true, "article": 127, "clause": "2", "evidence": "Phạt tiền, cắt lương", "split": "dev"}
+{"id": "q086", "question": "Công ty bắt tôi tạm ngưng làm việc để điều tra thì tối đa bao lâu?", "answerable": true, "article": 128, "clause": "2", "evidence": "không được quá 15 ngày", "split": "test"}
+{"id": "q087", "question": "Trong lúc bị đình chỉ công tác tôi có được nhận lương không?", "answerable": true, "article": 128, "clause": "2", "evidence": "tạm ứng 50% tiền lương", "split": "test"}
+{"id": "q088", "question": "Lỡ làm hỏng máy của công ty thì phải đền tối đa bao nhiêu?", "answerable": true, "article": 129, "clause": "1", "evidence": "nhiều nhất là 03 tháng tiền lương", "split": "test"}
+{"id": "q089", "question": "Tôi thấy bị kỷ luật oan thì làm gì?", "answerable": true, "article": 131, "clause": null, "evidence": "quyền khiếu nại", "split": "test"}
+{"id": "q090", "question": "Bầu mấy tháng thì không phải làm ca đêm nữa?", "answerable": true, "article": 137, "clause": "1", "evidence": "Mang thai từ tháng thứ 07", "split": "test"}
+{"id": "q091", "question": "Đi làm lại sau sinh có được về sớm để cho con bú không?", "answerable": true, "article": 137, "clause": "4", "evidence": "nghỉ mỗi ngày 60 phút", "split": "test"}
+{"id": "q092", "question": "Sinh con đầu lòng được nghỉ bao lâu?", "answerable": true, "article": 139, "clause": "1", "evidence": "06 tháng", "split": "test"}
+{"id": "q093", "question": "Đẻ sinh đôi thì được nghỉ thêm bao nhiêu?", "answerable": true, "article": 139, "clause": "1", "evidence": "sinh đôi trở lên", "split": "dev"}
+{"id": "q094", "question": "Nghỉ sinh xong quay lại mà công ty đã tuyển người thay thì sao?", "answerable": true, "article": 140, "clause": null, "evidence": "bảo đảm việc làm cũ", "split": "dev"}
+{"id": "q095", "question": "Nhân viên 16 tuổi thì được làm tối đa bao nhiêu giờ một tuần?", "answerable": true, "article": 146, "clause": "2", "evidence": "40 giờ trong 01 tuần", "split": "test"}
+{"id": "q096", "question": "Work permit của người nước ngoài có hiệu lực mấy năm?", "answerable": true, "article": 155, "clause": null, "evidence": "tối đa là 02 năm", "split": "test"}
+{"id": "q097", "question": "Thuê osin muốn cho nghỉ thì phải báo trước bao lâu?", "answerable": true, "article": 162, "clause": "2", "evidence": "báo trước ít nhất 15 ngày", "split": "dev"}
+{"id": "q098", "question": "Đàn ông bao nhiêu tuổi thì được về hưu?", "answerable": true, "article": 169, "clause": "2", "evidence": "đủ 62 tuổi đối với lao động nam", "split": "test"}
+{"id": "q099", "question": "Bị công ty xâm phạm quyền lợi thì trong thời gian nào tôi còn kiện ra tòa được?", "answerable": true, "article": 190, "clause": "3", "evidence": "01 năm", "split": "dev"}
+{"id": "q100", "question": "Tham gia đình công có được trả lương không?", "answerable": true, "article": 207, "clause": "2", "evidence": "không được trả lương", "split": "test"}
+{"id": "q101", "question": "Rút bảo hiểm xã hội một lần cần những giấy tờ gì?", "answerable": false, "split": "dev"}
+{"id": "q102", "question": "Mức lương tối thiểu vùng 1 hiện nay là bao nhiêu tiền?", "answerable": false, "split": "test"}
+{"id": "q103", "question": "Thuế thu nhập cá nhân tính theo mấy bậc?", "answerable": false, "split": "test"}
+{"id": "q104", "question": "Trợ cấp thất nghiệp được nhận mấy tháng?", "answerable": false, "split": "dev"}
+{"id": "q105", "question": "Thủ tục ly hôn đơn phương gồm những bước nào?", "answerable": false, "split": "test"}
+{"id": "q106", "question": "Vượt đèn đỏ bằng xe máy bị phạt bao nhiêu tiền?", "answerable": false, "split": "test"}
+{"id": "q107", "question": "Làm sao để đăng ký thành lập công ty TNHH?", "answerable": false, "split": "dev"}
+{"id": "q108", "question": "Sang tên sổ đỏ cho con cần nộp những loại phí nào?", "answerable": false, "split": "test"}
+{"id": "q109", "question": "Mức đóng bảo hiểm y tế cho sinh viên là bao nhiêu?", "answerable": false, "split": "test"}
+{"id": "q110", "question": "Visa du lịch Nhật Bản cần chuẩn bị hồ sơ gì?", "answerable": false, "split": "test"}
+{"id": "q111", "question": "Cách nấu phở bò tại nhà?", "answerable": false, "split": "test"}
+{"id": "q112", "question": "Thời tiết Đà Lạt tháng 12 thế nào?", "answerable": false, "split": "dev"}
+{"id": "q113", "question": "Lãi suất vay mua nhà của ngân hàng hiện nay là bao nhiêu?", "answerable": false, "split": "dev"}
+{"id": "q114", "question": "Người thuê nhà có được đơn phương trả phòng trước hạn không?", "answerable": false, "split": "dev"}
+{"id": "q115", "question": "Khai sinh cho con trễ hạn bị phạt bao nhiêu?", "answerable": false, "split": "dev"}
+{"id": "q116", "question": "Lương hưu hằng tháng được tính theo công thức nào?", "answerable": false, "split": "test"}
+{"id": "q117", "question": "Công chức nhà nước được nâng lương sau mấy năm?", "answerable": false, "split": "dev"}
+{"id": "q118", "question": "Cách viết CV xin việc cho người mới ra trường?", "answerable": false, "split": "test"}
+{"id": "q119", "question": "Mua hàng online bị lừa thì tố cáo ở đâu?", "answerable": false, "split": "test"}
+{"id": "q120", "question": "Học phí Đại học Văn Lang một năm bao nhiêu?", "answerable": false, "split": "test"}

@@ -1,5 +1,6 @@
 import unittest
-from core import chunk_pages, bm25, page_metrics, reciprocal_rank_fusion
+
+from core import bm25, chunk_pages, page_metrics, reciprocal_rank_fusion
 
 
 class CoreTests(unittest.TestCase):

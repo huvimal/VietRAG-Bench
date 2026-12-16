@@ -1,0 +1,4 @@
+{
+  "configuration": "BM25 bigram + glossary",
+  "dev_minimum": {"article@5": 0.92, "mrr@10": 0.75, "evidence@5": 0.8}
+}
