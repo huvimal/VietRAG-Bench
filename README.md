@@ -19,7 +19,7 @@ Ask a question about Vietnam's Labor Code in everyday Vietnamese and get the cla
 
 What I learned from the comparison:
 
-- **The vocabulary gap is the main problem.** People say "tăng ca", the law says "làm thêm giờ". A glossary of about 50 phrases helped more than changing the search algorithm.
+- **The vocabulary gap is the main problem.** People say "tăng ca", the law says "làm thêm giờ". A glossary of 49 phrases helped more than changing the search algorithm. I wrote about it in ["Users and laws speak different Vietnamese"](https://dev.to/huvimal/users-and-laws-speak-different-vietnamese-what-fixed-retrieval-in-my-labor-code-qa-project-2o8i).
 - **Word segmentation did not help on its own.** It did worse than plain syllables until the glossary was added.
 - **Embeddings mostly improve the order.** Adding E5 puts the right article first for 70.0% of questions instead of 53.3%, while the top-5 rate barely moves.
 - **Both app modes won on the development questions** within their own comparison. I did not pick them by test score.
@@ -75,7 +75,8 @@ For the more accurate mode, `pip install -r requirements-e5.txt` and set `RETRIE
 
 ## Limits
 
-- The questions were drafted with AI assistance and have not been reviewed by a lawyer. The same author wrote the questions and the glossary, so the glossary gain may be optimistic for real users.
+- The questions were drafted with AI assistance and have not been reviewed by a lawyer.
+- I wrote the glossary after reading the misses on both the dev and the test questions, so the test results for the glossary configurations are not a clean held-out measurement and are likely optimistic. A fair number needs new questions written by someone else.
 - Each question has one expected article, although other articles can also be relevant.
 - Detecting out-of-scope questions is weak: the default mode refuses 8 of 12 test questions outside the law, and wrongly refuses 6 of 60 valid ones. "How do I cook phở at home?" still matches the article on home-based work.
 - In the default mode the closest clause is the answering clause for only 45% of test questions (62% with E5), which is why the app always shows several.
