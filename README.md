@@ -43,6 +43,7 @@ flowchart LR
 ```
 
 - **Parsing** follows the structure of the law (chapter, article, clause). It handles inserted clauses such as "8a" and removes footnote markers, which had been hiding the maternity leave clause.
+- **Refusal** averages two small models fitted on dev questions: one reads retrieval scores, one reads the question's own wording, which catches nearby topics such as unemployment benefits that share words with the law.
 - **Citation check** rejects an LLM answer if a sentence has no citation, cites a clause that was not supplied, or contains a number that is not in the cited clause.
 - **Quality floor** in CI fails a pull request if development scores drop below [reports/floor.json](reports/floor.json).
 
@@ -78,7 +79,7 @@ For the more accurate mode, `pip install -r requirements-e5.txt` and set `RETRIE
 - The questions were drafted with AI assistance and have not been reviewed by a lawyer.
 - I wrote the glossary after reading the misses on both the dev and the test questions, so the test results for the glossary configurations are not a clean held-out measurement and are likely optimistic. A fair number needs new questions written by someone else.
 - Each question has one expected article, although other articles can also be relevant.
-- Detecting out-of-scope questions is weak: the default mode refuses 8 of 12 test questions outside the law, and wrongly refuses 6 of 60 valid ones. "How do I cook phở at home?" still matches the article on home-based work.
+- Detecting out-of-scope questions is better but rests on little data: the default mode refuses 11 of 12 test questions outside the law (previously 8) and wrongly refuses 1 of 60 valid ones (previously 6). Only 12 outside questions were tested, and the same author wrote all of them. See [reports/refusal.md](reports/refusal.md).
 - In the default mode the closest clause is the answering clause for only 45% of test questions (62% with E5), which is why the app always shows several.
 - LLM answer quality has not been measured. The citation check is mechanical and does not prove that a clause supports a sentence.
 - The corpus is one law. Decrees, social insurance and tax rules are not included. This is a lookup tool, not legal advice.

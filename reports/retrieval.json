@@ -23,7 +23,7 @@
         "evidence@1": 0.38333333333333336,
         "evidence@5": 0.6333333333333333
       },
-      "latency_ms": 0.36
+      "latency_ms": 0.28
     },
     "BM25 word (underthesea)": {
       "dev": {
@@ -44,7 +44,7 @@
         "evidence@1": 0.2833333333333333,
         "evidence@5": 0.5333333333333333
       },
-      "latency_ms": 1.18
+      "latency_ms": 0.64
     },
     "BM25 bigram": {
       "dev": {
@@ -65,7 +65,7 @@
         "evidence@1": 0.35,
         "evidence@5": 0.6
       },
-      "latency_ms": 0.78
+      "latency_ms": 0.41
     },
     "LSA": {
       "dev": {
@@ -86,7 +86,7 @@
         "evidence@1": 0.35,
         "evidence@5": 0.6166666666666667
       },
-      "latency_ms": 2.92
+      "latency_ms": 2.48
     },
     "Hybrid bigram + LSA": {
       "dev": {
@@ -107,7 +107,7 @@
         "evidence@1": 0.35,
         "evidence@5": 0.6666666666666666
       },
-      "latency_ms": 3.09
+      "latency_ms": 3.04
     },
     "BM25 bigram + glossary": {
       "dev": {
@@ -128,7 +128,7 @@
         "evidence@1": 0.45,
         "evidence@5": 0.7666666666666667
       },
-      "latency_ms": 0.94
+      "latency_ms": 0.6
     },
     "BM25 word + glossary": {
       "dev": {
@@ -149,7 +149,7 @@
         "evidence@1": 0.48333333333333334,
         "evidence@5": 0.7666666666666667
       },
-      "latency_ms": 1.28
+      "latency_ms": 0.83
     },
     "Hybrid bigram + LSA + glossary": {
       "dev": {
@@ -170,7 +170,7 @@
         "evidence@1": 0.4666666666666667,
         "evidence@5": 0.8
       },
-      "latency_ms": 3.32
+      "latency_ms": 2.79
     }
   },
   "chosen_test_intervals_95": {
@@ -197,10 +197,10 @@
   "refusal": {
     "training": {
       "questions": 80,
-      "out_of_fold_auc": 0.864375,
-      "threshold": 0.3,
-      "out_of_fold_inside_kept": 0.9,
-      "out_of_fold_outside_refused": 0.675
+      "out_of_fold_auc": 0.9625,
+      "threshold": 0.45,
+      "out_of_fold_inside_kept": 0.925,
+      "out_of_fold_outside_refused": 0.8
     },
     "model": {
       "features": [
@@ -210,31 +210,34 @@
         "syllable_coverage"
       ],
       "weights": [
-        2.117604751637121,
-        0.3633561763721031,
+        2.1176047516371206,
+        0.363356176372103,
         0.18189855684549053,
-        0.2542515275397114
+        0.25425152753971153
       ],
-      "bias": 0.3469308305415241,
+      "bias": 0.34693083054152407,
       "mean": [
         0.5875,
         1.2263984849948142,
-        0.31632152281207315,
+        0.3163215228120732,
         0.589253134904741
       ],
       "scale": [
         0.8014635050955229,
-        0.6132874735974921,
-        0.1687058078983717,
+        0.6132874735974922,
+        0.16870580789837172,
         0.16365754813284042
       ],
-      "threshold": 0.3
+      "threshold": 0.45,
+      "text": {
+        "vocabulary_size": 2199
+      }
     },
     "test": {
       "inside": 60,
-      "inside_refused": 6,
+      "inside_refused": 1,
       "outside": 12,
-      "outside_refused": 8
+      "outside_refused": 11
     }
   },
   "test_misses": [
