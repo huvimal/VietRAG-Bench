@@ -6,27 +6,27 @@ Chosen on dev: **BM25 bigram + glossary**
 
 | Configuration | Article@1 | Article@3 | Article@5 | MRR@10 | Evidence@1 | Evidence@5 | ms/query |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| BM25 syllable | 0.417 | 0.633 | 0.733 | 0.551 | 0.383 | 0.633 | 0.4 |
-| BM25 word (underthesea) | 0.350 | 0.583 | 0.683 | 0.489 | 0.283 | 0.533 | 1.2 |
-| BM25 bigram | 0.417 | 0.567 | 0.650 | 0.529 | 0.350 | 0.600 | 0.8 |
-| LSA | 0.433 | 0.583 | 0.683 | 0.535 | 0.350 | 0.617 | 2.9 |
-| Hybrid bigram + LSA | 0.433 | 0.650 | 0.750 | 0.553 | 0.350 | 0.667 | 3.1 |
-| BM25 bigram + glossary | 0.533 | 0.800 | 0.850 | 0.675 | 0.450 | 0.767 | 0.9 |
-| BM25 word + glossary | 0.600 | 0.817 | 0.900 | 0.718 | 0.483 | 0.767 | 1.3 |
-| Hybrid bigram + LSA + glossary | 0.600 | 0.817 | 0.850 | 0.709 | 0.467 | 0.800 | 3.3 |
+| BM25 syllable | 0.417 | 0.633 | 0.733 | 0.551 | 0.383 | 0.633 | 0.3 |
+| BM25 word (underthesea) | 0.350 | 0.583 | 0.683 | 0.489 | 0.283 | 0.533 | 0.6 |
+| BM25 bigram | 0.417 | 0.567 | 0.650 | 0.529 | 0.350 | 0.600 | 0.4 |
+| LSA | 0.433 | 0.583 | 0.683 | 0.535 | 0.350 | 0.617 | 2.5 |
+| Hybrid bigram + LSA | 0.433 | 0.650 | 0.750 | 0.553 | 0.350 | 0.667 | 3.0 |
+| BM25 bigram + glossary | 0.533 | 0.800 | 0.850 | 0.675 | 0.450 | 0.767 | 0.6 |
+| BM25 word + glossary | 0.600 | 0.817 | 0.900 | 0.718 | 0.483 | 0.767 | 0.8 |
+| Hybrid bigram + LSA + glossary | 0.600 | 0.817 | 0.850 | 0.709 | 0.467 | 0.800 | 2.8 |
 
 ## Dev (40 answerable questions)
 
 | Configuration | Article@1 | Article@3 | Article@5 | MRR@10 | Evidence@1 | Evidence@5 | ms/query |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| BM25 syllable | 0.500 | 0.675 | 0.750 | 0.617 | 0.425 | 0.625 | 0.4 |
-| BM25 word (underthesea) | 0.425 | 0.650 | 0.750 | 0.556 | 0.400 | 0.675 | 1.2 |
-| BM25 bigram | 0.550 | 0.775 | 0.800 | 0.653 | 0.525 | 0.675 | 0.8 |
-| LSA | 0.525 | 0.600 | 0.675 | 0.593 | 0.400 | 0.550 | 2.9 |
-| Hybrid bigram + LSA | 0.500 | 0.700 | 0.725 | 0.619 | 0.400 | 0.625 | 3.1 |
-| BM25 bigram + glossary | 0.650 | 0.925 | 0.950 | 0.777 | 0.550 | 0.825 | 0.9 |
-| BM25 word + glossary | 0.625 | 0.900 | 0.925 | 0.742 | 0.600 | 0.775 | 1.3 |
-| Hybrid bigram + LSA + glossary | 0.650 | 0.875 | 0.900 | 0.760 | 0.450 | 0.775 | 3.3 |
+| BM25 syllable | 0.500 | 0.675 | 0.750 | 0.617 | 0.425 | 0.625 | 0.3 |
+| BM25 word (underthesea) | 0.425 | 0.650 | 0.750 | 0.556 | 0.400 | 0.675 | 0.6 |
+| BM25 bigram | 0.550 | 0.775 | 0.800 | 0.653 | 0.525 | 0.675 | 0.4 |
+| LSA | 0.525 | 0.600 | 0.675 | 0.593 | 0.400 | 0.550 | 2.5 |
+| Hybrid bigram + LSA | 0.500 | 0.700 | 0.725 | 0.619 | 0.400 | 0.625 | 3.0 |
+| BM25 bigram + glossary | 0.650 | 0.925 | 0.950 | 0.777 | 0.550 | 0.825 | 0.6 |
+| BM25 word + glossary | 0.625 | 0.900 | 0.925 | 0.742 | 0.600 | 0.775 | 0.8 |
+| Hybrid bigram + LSA + glossary | 0.650 | 0.875 | 0.900 | 0.760 | 0.450 | 0.775 | 2.8 |
 
 ## 95% bootstrap intervals for the chosen configuration (test)
 
@@ -36,10 +36,10 @@ Chosen on dev: **BM25 bigram + glossary**
 
 ## Refusal
 
-Fitted on 80 dev questions, out-of-fold AUC 0.864, threshold 0.30.
+Fitted on 80 dev questions, out-of-fold AUC 0.963, threshold 0.45.
 
-- Test questions outside the law, refused: 8/12
-- Test questions inside the law, wrongly refused: 6/60
+- Test questions outside the law, refused: 11/12
+- Test questions inside the law, wrongly refused: 1/60
 
 ## Test questions missed at 5
 

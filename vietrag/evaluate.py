@@ -23,7 +23,7 @@ from .refusal import (
     MODEL_E5,
     RefusalModel,
     features,
-    fit,
+    fit_both,
     out_of_fold,
     outside_dev,
 )
@@ -98,12 +98,13 @@ def train_refusal(retriever: Retriever, dev: list[dict], keep: float = 0.9) -> t
     """Fit on dev. The threshold is the strictest one that keeps `keep` of answerable questions out of fold."""
     from sklearn.metrics import roc_auc_score
     extra = outside_dev()
-    x = np.array([features(retriever, q["question"]) for q in dev] + [features(retriever, q) for q in extra])
+    texts = [q["question"] for q in dev] + extra
+    x = np.array([features(retriever, q) for q in texts])
     y = np.array([int(q["answerable"]) for q in dev] + [0] * len(extra))
-    p = out_of_fold(x, y)
+    p = out_of_fold(x, y, texts)
     grid = np.round(np.arange(0.05, 0.96, 0.01), 2)
     threshold = float(max(t for t in grid if (p[y == 1] >= t).mean() >= keep))
-    return fit(x, y, threshold), {
+    return fit_both(x, y, texts, threshold), {
         "questions": len(y), "out_of_fold_auc": float(roc_auc_score(y, p)), "threshold": threshold,
         "out_of_fold_inside_kept": float((p[y == 1] >= threshold).mean()),
         "out_of_fold_outside_refused": float((p[y == 0] < threshold).mean())}
@@ -189,12 +190,15 @@ def main() -> int:
         return int(bool(broken))
     REPORTS.mkdir(exist_ok=True)
     name = "retrieval-e5" if args.e5 else "retrieval"
+    (MODEL_E5 if args.e5 else MODEL).write_text(json.dumps(report["refusal"]["model"], ensure_ascii=False) + "\n",
+                                                encoding="utf-8", newline="\n")
+    # The text model's vocabulary lives in the model file; the report only says how large it is.
+    text = report["refusal"]["model"].get("text")
+    if text:
+        report["refusal"]["model"]["text"] = {"vocabulary_size": len(text["vocabulary"])}
     (REPORTS / f"{name}.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
     (REPORTS / f"{name}.md").write_text(markdown(report), encoding="utf-8", newline="\n")
-    (MODEL_E5 if args.e5 else MODEL).write_text(json.dumps(report["refusal"]["model"], indent=2) + "\n",
-                                                encoding="utf-8", newline="\n")
     print(markdown(report))
-    print("Refusal model:", json.dumps(report["refusal"]["model"]))
     return 0
 
 

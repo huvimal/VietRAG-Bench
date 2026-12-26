@@ -76,6 +76,30 @@ class AssistantTests(unittest.TestCase):
         result = self.assistant.ask("Giá vàng hôm nay tăng hay giảm?")
         self.assertEqual((result["mode"], result["covered"]), ("refused", False))
 
+    def test_refuses_nearby_topics_the_labor_code_does_not_cover(self):
+        # Unemployment benefits are in the Employment Law, and cooking only shares words with home-based work.
+        for question in ("Đóng bảo hiểm thất nghiệp bao lâu thì được nhận trợ cấp?", "Cách nấu phở tại nhà?"):
+            self.assertEqual(self.assistant.ask(question)["mode"], "refused", question)
+
+    def test_keeps_plain_questions_about_the_labor_code(self):
+        for question in ("Lương lúc thử việc được trả bao nhiêu phần trăm?", "Một tuần làm việc tối đa bao nhiêu tiếng?"):
+            self.assertNotEqual(self.assistant.ask(question)["mode"], "refused", question)
+
+    def test_text_model_survives_a_save_and_load(self):
+        import json
+        import tempfile
+        from dataclasses import asdict
+        from pathlib import Path
+
+        from vietrag.refusal import RefusalModel
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "model.json"
+            path.write_text(json.dumps(asdict(self.assistant.refusal)), encoding="utf-8")
+            loaded = RefusalModel.load(path)
+        question = "Cách nấu phở tại nhà?"
+        self.assertAlmostEqual(loaded.covers(self.assistant.retriever, question)[1],
+                               self.assistant.refusal.covers(self.assistant.retriever, question)[1])
+
     def test_model_answer_is_used_only_when_citations_hold(self):
         question = "Một năm được bao nhiêu ngày phép?"
         source = self.assistant.ask(question)["sources"][0]["id"]
